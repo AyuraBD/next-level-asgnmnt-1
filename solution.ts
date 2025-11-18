@@ -135,4 +135,3 @@ const calculateTotalPrice = (products: productObj[]):number =>{
   const totalPrice:number = totals.reduce((acc, current)=> acc + current , 0);
   return totalPrice;
 }
-
