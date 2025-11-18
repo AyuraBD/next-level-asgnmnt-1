@@ -14,8 +14,8 @@ const formatValue = (param: FormatValueType):FormatValueType => {
 }
 
 
-type TypeValue = string | any[];
-const getLength = (param: TypeValue):number | undefined => {
+type GetLengthValue = string | any[];
+const getLength = (param: GetLengthValue):number | undefined => {
   if(typeof param === 'string'){
     return param.length;
   } else if(Array.isArray(param)){
@@ -54,12 +54,6 @@ const filterByRating = (params: RatingObj[]):RatingObj[] =>{
   return books;
 }
 
-filterByRating([
-  { title: 'Book A', rating: 4.5 },
-  { title: 'Book B', rating: 3.2 },
-  { title: 'Book C', rating: 5.0 },
-])
-
 
 interface userObj {
   id:number;
@@ -77,12 +71,6 @@ const filterActiveUsers = (users: userObj[]):userObj[] => {
   return activeUsers;
 }
 
-filterActiveUsers([
-  { id: 1, name: 'Rakib', email: 'rakib@example.com', isActive: true },
-  { id: 2, name: 'Asha', email: 'asha@example.com', isActive: false },
-  { id: 3, name: 'Rumi', email: 'rumi@example.com', isActive: true },
-])
-
 
 interface Book{
   title:string;
@@ -96,13 +84,6 @@ const printBookDetails = (param: Book):string =>{
   return printDetails;
 }
 
-const myBook: Book = {
-  title: 'The Great Gatsby',
-  author: 'F. Scott Fitzgerald',
-  publishedYear: 1925,
-  isAvailable: true,
-};
-printBookDetails(myBook);
 
 
 const getUniqueValues = <T extends string | number>(param1: T[], param2: T[]):T[] =>{
