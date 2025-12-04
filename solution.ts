@@ -23,7 +23,6 @@ const getLength = (param: GetLengthValue):number | undefined => {
   }
 }
 
-
 class Person{
   name: string;
   age: number;
@@ -34,7 +33,7 @@ class Person{
   }
 
   getDetails(){
-    return `Name: ${this.name}, Age: ${this.age}`
+    return `'Name: ${this.name}, Age: ${this.age}'`
   }
 }
 
@@ -117,7 +116,6 @@ const getUniqueValues = <T extends string | number>(param1: T[], param2: T[]):T[
   return uniqueValues;
 }
 
-
 type productObj = {
   name: string;
   price: number;
@@ -128,10 +126,14 @@ type productObj = {
 const calculateTotalPrice = (products: productObj[]):number =>{
   if(products.length === 0) return 0;
 
-  const totals = products.map(product =>{
-    return product.price * product.quantity;
-  });
-
-  const totalPrice:number = totals.reduce((acc, current)=> acc + current , 0);
-  return totalPrice;
+  let total = 0;
+  for(let i = 0; i < products.length; i++){
+    const item = products[i];
+    let productTotal = item.price * item.quantity;
+    if(item.discount !== undefined){
+      productTotal = productTotal - (productTotal * item.discount) / 100;
+    }
+    total += productTotal;
+  }
+  return total;
 }
